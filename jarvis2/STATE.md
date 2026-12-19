@@ -114,3 +114,22 @@ CI 50522137649 failed adapter test KeyError id; corrected provider metadata look
 - Audit status: `SPRINT22_AUDIT.md` local pilot gates verified (1 seed, 2 distinct real executors `repo_readonly` -> `ollama`, parent linkage, restart persistence in Sprint 22, duplicate/stale/missing lease rejected for both parent & child, zero production changes, zero new spend).
 - Remaining gates (require human decision or external connectors): review/approval to merge `jarvis2-relay-pilot` to `main` and deploy Cloud Run; independent execution across 3 cloud providers without Lenovo when connectors/budget exist; literal recovery of original rules 11–13; commercial/IP Drive audits (Sprints 26–28) are kept strictly private in Google Drive (never published to this public repo).
 - Status: **TECHNICAL PILOT STABLE WITHOUT CHATGPT — awaiting human gate only for `main`/production changes**.
+
+## Sprint 25
+2026-12-19 19:24 UTC. Technical closure of bounded relay pilot PR and Issue #233 mailbox loop; rules 11–13 provenance verified.
+- Pull Request opened (non-draft, NOT merged, production untouched):
+  - `CarlosVergaraChile/coipo-auto#234` (`jarvis2-relay-pilot` -> `main`, `Refs #233`): https://github.com/CarlosVergaraChile/coipo-auto/pull/234
+  - Head commit `729312f7e77490d41fd09adfa3661d64fa0a05e4`, merge-tree vs `origin/main` (`ec8af72a02ff469ee2c67bb0fd79b88f5d3a1c7d`): 0 conflicts (`rc=0`).
+  - PR checks verified: `regression` (`PMOA routing v1.2 tests`, run `50529431726`, job `155912350700`, pass in 27s, full hosted Ubuntu `pmoa/tests` + `node --check` + `bash -n`) and `verify` (`JARVIS2 relay pilot`, run `50524626480`, job `155897342972`, pass in 19s, 43/43 OK).
+  - Local Windows verification: `pmoa.test_jarvis_relay_pilot` 18/18 OK (6.446s); `unittest discover -s pmoa/tests` passed all 245 cross-platform tests (16 Linux-only errors: `fcntl` x6 in untouched modules + `bash` x10 in `test_hostinger_deploy`/`test_jarvis_deploy`).
+  - Note: PR #234 modifies protected paths (`pmoa/jarvis_*`) in `pmoa/scripts/production_gate.py`; merge and any deployment remain gated on Carlos's explicit human approval. No labels (`pmoa:approved` / `pmoa:production-approved`) applied.
+- Issue `CarlosVergaraChile/coipo-auto#233` `coipo-mailbox-v1` loop closed (`request_id=jarvis2-relay-pilot-20261219`, `task_sha256=feb047a136895f9c4b3450954841cca1bca453530b0dc26a43cf02972419db6b`):
+  - `accepted`: https://github.com/CarlosVergaraChile/coipo-auto/issues/233#issuecomment-7873273278
+  - `completed`: https://github.com/CarlosVergaraChile/coipo-auto/issues/233#issuecomment-7873273711
+  - Verified interface: `pmoa/agent_mailbox.py` + `pmoa/jarvis_local_worker.py::run_forever` + `pmoa/jarvis_mcp.py::handle_worker_result` + `pmoa/jarvis_relay_pilot.py` (`can_trigger_next_task_without_chatgpt=true` in isolated loopback pilot; not activated in production).
+- Rules 11–13 provenance verified in `coipo-auto` git history:
+  - `docs/COIPO-orchestra-permanent-rules.md` was introduced at commit `de6297367aec7e097a76b591cdfccf84b5373fe3` (2026-12-11) with **10 rules** and has never contained rules 11–13.
+  - `docs/COIPO-engineering-standard.md` (commit `3f6346d`) contains **15 numbered principles** where #11 = zero new spend / cost verification, #12 = security by design, #13 = UX. These are NOT asserted to be the literal unrecovered Harvey/Harvest chat rules 11–13; recovery of any literal original chat rules 11–13 remains pending.
+- Privacy boundary: commercial/IP audits (Sprints 29–30) remain strictly private in Google Drive; zero commercial or client content is published to this repository.
+- Safety invariants: worker PID 5940 untouched, `main` untouched, Cloud Run/Hostinger untouched, new spend = 0.
+- Status: **TECHNICAL PILOT CLOSED & PR READY FOR HUMAN REVIEW (STOPPED — awaiting human gate for merge/deploy)**.
