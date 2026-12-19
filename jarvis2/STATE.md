@@ -36,3 +36,6 @@ Issue 233 checked: no ACK at first inspection. Claude direct review TASK-2026121
 
 ## Sprint 11
 Inspected existing worker and server source. Worker run_forever immediately polls after task completion; handle_worker_result persists result but no successor. Existing completion accepts queued state and optional lease comparison, unsafe for automatic chain without stricter checks. Integration plan RELAY_INTEGRATION.md published. Next implement isolated two-step chain and tests; no production changes or live chain yet.
+
+## Sprint 12
+Created coipo-auto branch jarvis2-relay-pilot. Helper pmoa/jarvis_relay_pilot.py commit 13982c7; completion hook a76186a; three unit tests 0d292ff; CI 64bafa7. Workflow query initially empty. No live seed mechanism yet; helper only activates on server-owned relay_plan. No production deployment. Next verify CI, add authorized seed and integration test for actual handler and persistence; verify budget/availability from trusted state before activation.
