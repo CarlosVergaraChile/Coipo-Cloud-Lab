@@ -3,3 +3,6 @@ Gemini: GEMINI_REVIEW.md, tarea TASK-20261219174157-f8574e. Claude: CLAUDE_REVIE
 Decisión provisional: GitHub como registro público y entrada manual; no usar etiquetas como lock. Evaluar CAS mediante refs Git o almacenamiento transaccional existente; no afirmar exactly-once para efectos externos. Usar CI determinista con permisos mínimos, sin secretos, sin producción. No asumir costo cero ni independencia del Lenovo hasta probar.
 Siguiente paso: prototipo aislado de cola con compare-and-swap, fencing, recuperación, idempotencia de efectos simulados y pruebas. Contraste DeepSeek: leer START_HERE.md, GEMINI_REVIEW.md, CLAUDE_REVIEW.md y este archivo; recomendar solución mínima y señalar riesgos. No instalar ni gastar. 
 Reglas originales: 10 recuperadas, 11–13 pendientes. LEXICON.md incluye SPRINT. Política pública excluye secretos y datos confidenciales.
+
+## Sprint 01
+DeepSeek review recorded d8405bb. Pure state prototype queue_state.py 75fa06e; tests test_queue.py c26286a. Local equivalent suite ran 5/5 OK (budget test equivalent syntax differs). No remote CAS adapter, external effects, cloud runner or production integration tested. Next: implement remote fast-forward adapter and test concurrent claims using temporary bare git repo; then test cloud runner with zero new spend. No production changes.
