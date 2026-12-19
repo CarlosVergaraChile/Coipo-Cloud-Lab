@@ -9,3 +9,6 @@ DeepSeek review recorded d8405bb. Pure state prototype queue_state.py 75fa06e; t
 
 ## Sprint 02
 Local temporary bare Git repo, two clones, concurrent non-force pushes from same parent: exactly one accepted, one rejected. unittest 1/1 OK, 0.133s. Test source commit 1443fe0. This validates Git primitive only; adapter, remote GitHub, retries, external effect idempotency and independent cloud execution remain untested. Next: implement adapter with fresh fetch and transition on each retry, test fencing and recovery. No production changes.
+
+## Sprint 03
+Git claim adapter c589de3 and integration test f6fcea8. Executed locally: python -m unittest -v test_adapter, 1 test OK in 0.153s; two concurrent claims exactly one accepted, active lease blocks, expired lease reclaimed with fence=2. No live GitHub queue or cloud worker tested. Adapter claim only, not finish or external effects; caller-supplied clock and budget flag not trusted production controls. Next implement finish and reconcile uncertain push, test against isolated remote branch and verify independent cloud runner. SPRINT default; explicitly report whether work is running or stopped.
