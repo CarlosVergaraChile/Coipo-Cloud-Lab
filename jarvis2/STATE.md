@@ -39,3 +39,6 @@ Inspected existing worker and server source. Worker run_forever immediately poll
 
 ## Sprint 12
 Created coipo-auto branch jarvis2-relay-pilot. Helper pmoa/jarvis_relay_pilot.py commit 13982c7; completion hook a76186a; three unit tests 0d292ff; CI 64bafa7. Workflow query initially empty. No live seed mechanism yet; helper only activates on server-owned relay_plan. No production deployment. Next verify CI, add authorized seed and integration test for actual handler and persistence; verify budget/availability from trusted state before activation.
+
+## Sprint 13
+CI run 50521626852 logs verified 3/3 tests and compilation. Added explicit internal seed 67c4ee4 and simulated two-task lifecycle test a906282. Seed requires explicit authorization and verified local executor flags; no exposed endpoint or production activation. New CI pending. Full live handler, persistence and actual worker execution remain unverified.
