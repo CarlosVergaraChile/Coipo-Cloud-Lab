@@ -12,9 +12,10 @@ def profiles(snapshot):
     return result
 
 def plan_analysis(snapshot, record):
-    p = select("analysis", profiles(snapshot)[:1], [])
+    candidates = profiles(snapshot)[:1]
+    p = select("analysis", candidates, [])
     if p is None:
         return None
-    handoff = resume(record, p)
+    handoff = resume(record, next(x for x in candidates if x["id"] == p["provider"]))
     return dict(agent=p["provider"], prompt=record["payload"], timeout_seconds=30,
                 wait_seconds=25, session_mode=handoff["mode"])
