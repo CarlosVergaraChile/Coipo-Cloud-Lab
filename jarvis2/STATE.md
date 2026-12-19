@@ -51,3 +51,6 @@ Attempted isolated real relay via Codex TASK-20261219181056-a84c5f: quota exhaus
 
 ## Sprint 16
 Carlos requests automatic context rollover and selective tool/skill/connector activation across providers. Registered CONTEXT_ROUTING.md commit c5c9fb8. No automatic chat creation or account connector changes verified. Relay deployment blocker remains; context routing can be prototyped independently without production changes.
+
+## Sprint 17
+Implemented pure context_router.py ee6900d and test_context_router.py 6654b45. Four tests cover minimal tools, provider fallback, 70% rollover, checkpoint integrity and unsupported session fallback. CI pending. Provider order is caller supplied; task classification, trusted capability telemetry, secret review and actual session/tool adapter integration not implemented. No production changes.
