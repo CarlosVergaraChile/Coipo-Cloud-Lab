@@ -12,3 +12,6 @@ Local temporary bare Git repo, two clones, concurrent non-force pushes from same
 
 ## Sprint 03
 Git claim adapter c589de3 and integration test f6fcea8. Executed locally: python -m unittest -v test_adapter, 1 test OK in 0.153s; two concurrent claims exactly one accepted, active lease blocks, expired lease reclaimed with fence=2. No live GitHub queue or cloud worker tested. Adapter claim only, not finish or external effects; caller-supplied clock and budget flag not trusted production controls. Next implement finish and reconcile uncertain push, test against isolated remote branch and verify independent cloud runner. SPRINT default; explicitly report whether work is running or stopped.
+
+## Sprint 04
+Fenced finish implementation e8118b2; integration test expanded b3b9253. Local integration test passed 1/1 in 0.283s (concurrent claim, recovery, stale completion rejection, repeat same result accepted, conflicting result rejected). No live remote or external effect test. Next: isolated GitHub queue branch and cloud execution proof. No production changes.
