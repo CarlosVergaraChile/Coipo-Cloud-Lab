@@ -60,3 +60,6 @@ Verified CI 50522071978 logs 11/11. Live worker telemetry two idle slots, one of
 
 ## Sprint 19
 CI 50522137649 failed adapter test KeyError id; corrected provider metadata lookup in 4574c77. Await fresh CI. Consolidation gate: no further disconnected prototypes; actual isolated handler integration and deployment require authorized interactive executor. Existing MCP exposes dispatch but no deployment or arbitrary shell. No production changes. Next action for authorized operator: checkout coipo-auto jarvis2-relay-pilot in separate worktree, verify real handler/persistence and connect seed only to isolated state; run two local Ollama tasks with one initial dispatch, record IDs and automatic successor evidence. Do not deploy production or incur new costs.
+
+## Sprint 20
+2026-12-19 18:15 UTC status perplexity=false; no direct Perplexity connector available, account quota not verified. Antigravity/Gemini text smoke TASK-20261219181552-e15399 completed AGY_OK. Pilot delegation TASK-20261219181626-a1e3de failed headless command permission. CI 50522229439 completed success. Remaining gate is interactive command authorization, not Gemini text quota. No production changes or new spend.
