@@ -48,3 +48,6 @@ CI 50521692225 job 155888277826 logs verified 4/4 including seed_to_finish. Real
 
 ## Sprint 15
 Attempted isolated real relay via Codex TASK-20261219181056-a84c5f: quota exhausted and read-only sandbox. Gemini fallback TASK-20261219181108-1f1ac5: headless command permission denied. No deployment or autonomous execution occurred. Do not bypass permissions or purchase credits. Pareto stop: authorized interactive executor needed for isolated worktree and actual handler integration test. Existing hourly automation may recheck changed availability; avoid repeating identical failed attempts.
+
+## Sprint 16
+Carlos requests automatic context rollover and selective tool/skill/connector activation across providers. Registered CONTEXT_ROUTING.md commit c5c9fb8. No automatic chat creation or account connector changes verified. Relay deployment blocker remains; context routing can be prototyped independently without production changes.
