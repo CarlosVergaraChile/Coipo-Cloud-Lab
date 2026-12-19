@@ -45,3 +45,6 @@ CI run 50521626852 logs verified 3/3 tests and compilation. Added explicit inter
 
 ## Sprint 14
 CI 50521692225 job 155888277826 logs verified 4/4 including seed_to_finish. Real Ollama smoke tasks TASK-20261219181013-e2b850 (COIPO_RELAY_OK, 3.641s) and TASK-20261219181031-474832 (COIPO_RELAY_DONE, 1.191s) completed on distinct Lenovo slots. Both manually dispatched by ChatGPT; not autonomous. No deployment tool exposed; pilot branch not deployed, seed not connected to live server. Next verify actual handler and persistence with isolated integration test and arrange authorized isolated deployment without changing production or increasing spend.
+
+## Sprint 15
+Attempted isolated real relay via Codex TASK-20261219181056-a84c5f: quota exhausted and read-only sandbox. Gemini fallback TASK-20261219181108-1f1ac5: headless command permission denied. No deployment or autonomous execution occurred. Do not bypass permissions or purchase credits. Pareto stop: authorized interactive executor needed for isolated worktree and actual handler integration test. Existing hourly automation may recheck changed availability; avoid repeating identical failed attempts.
