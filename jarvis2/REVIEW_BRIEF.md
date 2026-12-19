@@ -1,0 +1,6 @@
+# JARVIS 2.0 — Encargo de revisión independiente
+2026-12-19. Leer START_HERE.md, CONSTITUTION.md y LEXICON.md en esta rama.
+Fuente histórica: https://github.com/CarlosVergaraChile/coipo-auto/blob/ec8af72a02ff469ee2c67bb0fd79b88f5d3a1c7d/docs/COIPO-institutional-manual.md
+Lecciones: una cola lógica; idempotencia y reservas; cuota desconocida no habilita gasto; heartbeat vencido = desconocido; evidencia independiente; mantener producción y rollback; mejora mínima reversible; preservar exclusiones y aprobaciones originales. Manual histórico reporta paridad parcial y DeepSeek manual, no asumir vigencia actual.
+Encargo a Gemini y DeepSeek por separado: proponer arquitectura mínima independiente de ChatGPT y Lenovo, con componentes existentes, sin nuevos gastos. Comparar GitHub Issues/Actions y Cloud Run existente como opciones de coordinación; indicar qué reutilizar y eliminar, cómo persistir/reasignar tareas y verificar resultados, riesgos y cinco pruebas críticas. Máximo 600 palabras. CONTRASTE + PARETO + PODA + EVIDENCIA. No implementar ni modificar producción. No publicar secretos ni datos privados. Entregar propuesta en rama propia o texto si no hay escritura; distinguir probado de propuesto.
+Pendiente: recuperar reglas 11–13 originales; verificar identidad del documento de diez reglas. Estado: encargo preparado, recepción por agentes aún no confirmada.
