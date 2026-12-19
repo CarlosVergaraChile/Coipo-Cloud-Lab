@@ -21,3 +21,6 @@ No sustituye instrucciones, permisos, evidencia ni reglas permanentes. Los códi
 
 Sintaxis: CODIGO [objeto] o CODIGO + CODIGO. Responder con acción, resultado/evidencia y bloqueo si existe. Si el código es ambiguo o excede permisos, aclarar. No imponer un protocolo complejo. Medir comprensión, retrabajo, tiempo y costo total frente a instrucciones normales; retirar códigos que no aporten valor.
 Política aprobada por Carlos: desarrollo público por defecto, excluyendo secretos y datos confidenciales. Repositorio Coipo-Cloud-Lab verificado público.
+
+## SPRINT — mandato operativo de Carlos
+SPRINT = EJECUTA + PARETO + EVIDENCIA + REGISTRA. Continuar dentro de permisos y capacidades disponibles hasta obtener un resultado concreto verificable y persistido; ante bloqueo intentar alternativas seguras. Evitar informes intermedios sin valor. Si es indispensable la intervención humana, entregar una tarea concreta con instrucciones y enlace cuando corresponda. Si se agotan capacidades o cuota, registrar estado, evidencia y próximo paso exacto para RELEVO. No prometer ejecución en segundo plano ni eludir permisos. Aplicable a todas las IA.
