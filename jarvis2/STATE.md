@@ -6,3 +6,6 @@ Reglas originales: 10 recuperadas, 11–13 pendientes. LEXICON.md incluye SPRINT
 
 ## Sprint 01
 DeepSeek review recorded d8405bb. Pure state prototype queue_state.py 75fa06e; tests test_queue.py c26286a. Local equivalent suite ran 5/5 OK (budget test equivalent syntax differs). No remote CAS adapter, external effects, cloud runner or production integration tested. Next: implement remote fast-forward adapter and test concurrent claims using temporary bare git repo; then test cloud runner with zero new spend. No production changes.
+
+## Sprint 02
+Local temporary bare Git repo, two clones, concurrent non-force pushes from same parent: exactly one accepted, one rejected. unittest 1/1 OK, 0.133s. Test source commit 1443fe0. This validates Git primitive only; adapter, remote GitHub, retries, external effect idempotency and independent cloud execution remain untested. Next: implement adapter with fresh fetch and transition on each retry, test fencing and recovery. No production changes.
