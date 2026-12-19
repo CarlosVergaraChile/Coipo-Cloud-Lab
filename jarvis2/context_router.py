@@ -44,7 +44,7 @@ def contains_secret(text):
     return any(p.search(raw) for p in _SECRET_PATTERNS)
 
 
-def select(task, providers, authorized, *, switches=None):
+def select(task, providers, authorized, *, switches=None, min_quota_pct=10):
     if task not in NEEDS:
         raise ValueError("unknown task class")
     required = set(NEEDS[task])
@@ -60,6 +60,11 @@ def select(task, providers, authorized, *, switches=None):
         sw = str(switch_map.get(pid, "AUTO")).upper()
         if sw not in VALID_SWITCHES or sw == "OFF":
             continue
+        if p.get("quota_exhausted") is True:
+            continue
+        q_pct = p.get("quota_remaining_pct")
+        if not isinstance(q_pct, bool) and isinstance(q_pct, (int, float)) and q_pct < min_quota_pct:
+            continue
         if (
             p.get("available") is True
             and p.get("zero_extra_cost") is True
@@ -72,6 +77,33 @@ def select(task, providers, authorized, *, switches=None):
                 auto_tier.append(entry)
     ordered = on_tier + auto_tier
     return ordered[0] if ordered else None
+
+
+def compact_checkpoint_prompt(record, instruction):
+    if record.get("version") != 1 or sha256(record["payload"].encode()).hexdigest() != record["sha256"]:
+        raise ValueError("invalid checkpoint")
+    if contains_secret(record["payload"]):
+        raise ValueError("secret_detected_in_checkpoint")
+    state = json.loads(record["payload"])
+    if set(state) != set(FIELDS):
+        raise ValueError("invalid fields")
+    prompt = (
+        f"CHECKPOINT {record['sha256'][:12]}\n"
+        f"Goal: {state['goal']}\n"
+        f"Constraints: {state['constraints']}\n"
+        f"Evidence: {state['evidence']}\n"
+        f"Next: {state['next_action']}\n"
+        f"Budget: {state['budget']}\n"
+        f"Task: {str(instruction or '').strip()}"
+    )
+    full_chars = len(record["payload"])
+    return {
+        "prompt": prompt,
+        "checkpoint_sha256": record["sha256"],
+        "compact_chars": len(prompt),
+        "full_payload_chars": full_chars,
+        "chars_saved": max(0, full_chars - len(prompt)),
+    }
 
 
 def rollover(used, limit, *, boundary=False, context_failure=False):

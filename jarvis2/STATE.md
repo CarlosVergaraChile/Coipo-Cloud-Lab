@@ -84,3 +84,33 @@ CI 50522137649 failed adapter test KeyError id; corrected provider metadata look
 - Synced `Coipo-Cloud-Lab` `jarvis2/context_router.py`, `worker_adapter.py`, `test_context_router.py`, `test_worker_adapter.py` (retrocompatible switches `OFF`/`AUTO`/`ON`, secret guard, fail-closed `stateless_executors` check). Local `jarvis2` suite: 14/14 OK (4.913s).
 - Pending (requires human gate or external connectors, NOT executed here): review/approval to merge `jarvis2-relay-pilot` to `main` and deploy Cloud Run; recover original rules 11–13; live multi-cloud validation across 3 independent providers without Lenovo when authorized connectors/budget exist; optional `allowed_tools`/`context_checkpoint` support directly in `jarvis_dispatch_task`; Perplexity/Codex quota restoration.
 - Status: **STABLE IN ISOLATED ENVIRONMENT (STOPPED — awaiting human gate only for `main`/production changes)**. Zero new spend, zero production modifications.
+
+## Sprint 23
+2026-12-19 18:36–18:37 UTC. Weekend operational continuity without ChatGPT dependency. Closed `SPRINT22_AUDIT.md` child-result fencing gap, added quota-aware routing & tool scoping, and verified autonomous cross-provider 2-step chaining (`repo_readonly` -> `ollama`) on `coipo-auto` branch `jarvis2-relay-pilot` commit `729312f7e77490d41fd09adfa3661d64fa0a05e4`.
+- Changes in `coipo-auto` (`jarvis2-relay-pilot`):
+  - `pmoa/jarvis_relay_pilot.py`: added `is_relay_managed_task` + `valid_relay_lease` alias covering both parent and child relay tasks; added `mode="cross_provider"` (Step 1 `repo_readonly` `git_status` -> deterministic auto-enqueue Step 2 `ollama` with compact SHA-256 checkpoint prompt; never interprets agent output as instructions) and `--cross-provider-chain` runner.
+  - `pmoa/jarvis_mcp.py`: enforced `valid_relay_lease` on all relay-managed tasks (parent & child) in `handle_worker_result`; added optional retrocompatible `allowed_tools` and verified `context_checkpoint` fields to `jarvis_dispatch_task`; extended `seed_isolated_relay_pilot(mode=...)`.
+  - `pmoa/jarvis_context_routing.py`: added `parse_agy_usage`, `quota_remaining_pct`/`quota_exhausted` (`min_quota_pct=10`), optional `required_skills`/`required_connectors` fail-closed filters, `compact_checkpoint_prompt` with exact char-savings metrics, and `provider_quotas` propagation in `profiles_from_workers`.
+  - `pmoa/jarvis_local_worker.py`: added `probe_agy_quotas` and fail-closed `allowed_tools` enforcement in `LocalTaskExecutor.execute()` (`tool_not_authorized_for_task`).
+- Live isolated cross-provider pilot (`evidence: pmoa/evidence/jarvis2-sprint23/pilot_run.json`, SHA-256 `424a33a37bd3b7cc9bb6ea8480970f3c2a4a5cd73af78e4db515892ef9f3873c`):
+  - Single initial order (`initial_orders_dispatched=1`, `total_tasks=2`, `no_third_task=true`):
+    - Step 1 `RELAY-PILOT-001` (`repo_readonly`, `allowed_tools=["repo_read"]`, `0.08s`, `exit_code=0`, `result_sha256=67949cf2409525ca7a92a8cdcbe5b319865814a70b3ee87ba0453d3f0b1d4a22`).
+    - Step 2 `RELAY-6ee54a7cb0b8d180d6031b21` (auto-enqueued, `ollama:qwen2.5:1.5b`, `COIPO_CROSS_PROVIDER_OK`, `6.192s`, `207 tokens`, `fresh_session=true`, `allowed_tools=[]`, `result_sha256=2ba05afcbdb0a7058eeb6eb3b6d811abd68ad90a3e83e4b86b968f07184a2fd4`, `context_checkpoint_sha256=a2b2f98c3b3fc46d4d5853a8765911ae3573467c09d44a5fa2d99d589f27793b`).
+    - Compact prompt token/char reduction: `compact_chars=461` vs `full_payload_chars=652` (`chars_saved=191`, ~29.3% reduction).
+    - Child replay/empty-lease fencing verified live: `child_replay_rejected_409=true`.
+- Live provider telemetry (no ChatGPT used):
+  - `ollama` (`qwen2.5:1.5b`, `deepseek-r1:1.5b`, `qwen3:4b`): verified live on `127.0.0.1:11434`.
+  - `gemini` CLI (`agy --model gemini-4-hydrogen-low`): live smoke returned `AGY_GEMINI_S23_OK`; `agy usage` weekly `96%`, 5h `84%`.
+  - `claude` CLI (via `agy`): binary detected; `agy usage` weekly `15%`, 5h `87%` (reserved; low weekly margin).
+  - `codex` CLI: binary detected; quota previously exhausted in Sprint 15 (not re-tested to preserve state).
+  - `deepseek`, `perplexity`, `grok`, `manus`: no verified direct connector (`false`).
+- Local & hosted verification:
+  - Local `coipo-auto`: `pmoa.test_jarvis_relay_pilot` 18/18 OK (6.377s); `test_jarvis_mcp` + `test_jarvis_local_worker` + `test_jarvis_server` 35/35 OK.
+  - Hosted CI `coipo-auto` (`729312f`): run `50524626480`, job `155897342972`, success in 19s, **43/43 tests in 14.656s** (`https://github.com/CarlosVergaraChile/coipo-auto/actions/runs/50524626480`).
+  - Production worker PID 5940 untouched; `main`, Cloud Run, Hostinger untouched; zero extra cost.
+
+## Sprint 24
+2026-12-19 18:38 UTC. Synced `Coipo-Cloud-Lab` `jarvis2/context_router.py` and `test_context_router.py` with quota-aware fallback (`min_quota_pct=10`, `quota_exhausted`) and `compact_checkpoint_prompt`, preserving backward compatibility.
+- Audit status: `SPRINT22_AUDIT.md` local pilot gates verified (1 seed, 2 distinct real executors `repo_readonly` -> `ollama`, parent linkage, restart persistence in Sprint 22, duplicate/stale/missing lease rejected for both parent & child, zero production changes, zero new spend).
+- Remaining gates (require human decision or external connectors): review/approval to merge `jarvis2-relay-pilot` to `main` and deploy Cloud Run; independent execution across 3 cloud providers without Lenovo when connectors/budget exist; literal recovery of original rules 11–13; commercial/IP Drive audits (Sprints 26–28) are kept strictly private in Google Drive (never published to this public repo).
+- Status: **TECHNICAL PILOT STABLE WITHOUT CHATGPT — awaiting human gate only for `main`/production changes**.

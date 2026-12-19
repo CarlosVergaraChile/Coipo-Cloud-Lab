@@ -21,6 +21,17 @@ class TestContextRouter(unittest.TestCase):
         self.assertEqual(select("analysis", [a, b], [], switches={"b": "ON"})["provider"], "b")
         self.assertIsNone(select("analysis", [a, b], [], switches={"a": "INVALID", "b": "OFF"}))
 
+    def test_quota_and_compact_prompt(self):
+        from context_router import compact_checkpoint_prompt
+        low = dict(id="a", available=True, zero_extra_cost=True, capabilities=[], quota_remaining_pct=5)
+        exh = dict(id="b", available=True, zero_extra_cost=True, capabilities=[], quota_exhausted=True)
+        ok = dict(id="c", available=True, zero_extra_cost=True, capabilities=[], quota_remaining_pct=80)
+        self.assertEqual(select("analysis", [low, exh, ok], [])["provider"], "c")
+        cp = checkpoint({k: "long text " * 30 for k in FIELDS})
+        compact = compact_checkpoint_prompt(cp, "Reply OK")
+        self.assertGreater(compact["chars_saved"], 0)
+        self.assertIn(cp["sha256"][:12], compact["prompt"])
+
     def test_rollover(self):
         self.assertFalse(rollover(69, 100))
         self.assertTrue(rollover(70, 100))
