@@ -54,3 +54,6 @@ Carlos requests automatic context rollover and selective tool/skill/connector ac
 
 ## Sprint 17
 Implemented pure context_router.py ee6900d and test_context_router.py 6654b45. Four tests cover minimal tools, provider fallback, 70% rollover, checkpoint integrity and unsupported session fallback. CI pending. Provider order is caller supplied; task classification, trusted capability telemetry, secret review and actual session/tool adapter integration not implemented. No production changes.
+
+## Sprint 18
+Verified CI 50522071978 logs 11/11. Live worker telemetry two idle slots, one offline. Added worker_adapter.py 8061ba3 and test aa182bf (CI pending). Manual dispatch of portable checkpoint to Ollama TASK-20261219181358-bf4a5c returned CONTEXT_OK in 1.689s. Adapter not deployed or invoked in live dispatch; fresh session semantics unverified, no actual tool toggling. No production changes.
