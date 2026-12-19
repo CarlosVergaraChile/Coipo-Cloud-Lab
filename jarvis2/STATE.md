@@ -15,3 +15,6 @@ Git claim adapter c589de3 and integration test f6fcea8. Executed locally: python
 
 ## Sprint 04
 Fenced finish implementation e8118b2; integration test expanded b3b9253. Local integration test passed 1/1 in 0.283s (concurrent claim, recovery, stale completion rejection, repeat same result accepted, conflicting result rejected). No live remote or external effect test. Next: isolated GitHub queue branch and cloud execution proof. No production changes.
+
+## Sprint 05
+Fetched all five source/test files through GitHub connector. Direct clone in isolated container failed DNS (Could not resolve host: github.com); no suite executed in this run. Prior reported timings are not independently reproduced. Next: transfer exact source via connector to runner without network, run unittest; then remote test via authorized worker. Automation hourly enabled; immediate run invoked. No production changes.
