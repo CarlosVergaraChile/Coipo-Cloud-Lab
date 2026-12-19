@@ -18,3 +18,6 @@ Fenced finish implementation e8118b2; integration test expanded b3b9253. Local i
 
 ## Sprint 05
 Fetched all five source/test files through GitHub connector. Direct clone in isolated container failed DNS (Could not resolve host: github.com); no suite executed in this run. Prior reported timings are not independently reproduced. Next: transfer exact source via connector to runner without network, run unittest; then remote test via authorized worker. Automation hourly enabled; immediate run invoked. No production changes.
+
+## Sprint 06
+Actual container execution: git hash-object matched GitHub blobs c6ed8424e0e6a7aa02bfd4231db32e121fa4a8e8 and 4d39b2ff95c1be5df72f2347f735b3b2d22c0486. python -m unittest -v test_adapter: 1 test OK in 0.240s. Local concurrency, lease recovery, stale finish and replay verified. Other suites and live remote still pending. Carlos requires immediate continuation, not hourly only.
