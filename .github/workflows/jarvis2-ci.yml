@@ -1,0 +1,21 @@
+name: JARVIS 2 isolated verification
+on:
+  push:
+    branches: [jarvis-2]
+    paths: ['jarvis2/**', '.github/workflows/jarvis2-ci.yml']
+permissions:
+  contents: read
+concurrency:
+  group: jarvis2-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run isolated tests
+        working-directory: jarvis2
+        run: python3 -m unittest discover -v
