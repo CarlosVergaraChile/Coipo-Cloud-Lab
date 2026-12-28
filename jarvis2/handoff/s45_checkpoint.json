@@ -1,0 +1,52 @@
+{
+  "schema": "coipo.handoff.v1",
+  "kind": "synthetic_provider_interop_test",
+  "project": "JARVIS-LITE-S45",
+  "revision": 1,
+  "producer": "ChatGPT",
+  "status": "READY",
+  "checkpoint_id": "S45-2S366VUIBJ",
+  "objective": "Probar lectura, continuación y escritura de contexto por otro proveedor sin copiar el contenido de la conversación.",
+  "decisions": [
+    "Prueba sintética, no usar datos comerciales o personales",
+    "No producción, no main, no merge PR234, no gastos adicionales",
+    "Escribir exclusivamente el resultado autorizado en la rama aislada"
+  ],
+  "completed": [
+    "ChatGPT preparó y registró este checkpoint; el receptor debe leerlo directamente."
+  ],
+  "next_action": {
+    "id": "S45-AGY-02",
+    "recipient": "Antigravity",
+    "operation": "sumar units de los tres registros, calcular el coste total como suma units*unit_cost, y registrar el resultado",
+    "synthetic_records": [
+      {
+        "units": 17,
+        "unit_cost": 43
+      },
+      {
+        "units": 29,
+        "unit_cost": 31
+      },
+      {
+        "units": 13,
+        "unit_cost": 67
+      }
+    ],
+    "write_path": "jarvis2/handoff/s45_antigravity_result.json",
+    "required_fields": [
+      "checkpoint_id",
+      "previous_revision",
+      "provider",
+      "units_total",
+      "total_cost",
+      "status",
+      "next_action",
+      "evidence"
+    ],
+    "required_status": "COMPLETED",
+    "next_action_after_result": "ChatGPT lee el resultado directamente, recalcula, valida referencia del checkpoint y registra un recibo de relevo."
+  },
+  "acceptance": "El resultado debe conservar checkpoint_id exacto y previous_revision=1; provider real Antigravity, evidencia observable de lectura y escritura (commit o referencia), números correctos; no copiar la respuesta en otro chat.",
+  "privacy": "Sin datos privados; repositorio técnico existente. No publicar expedientes comerciales."
+}
