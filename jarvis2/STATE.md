@@ -133,3 +133,6 @@ CI 50522137649 failed adapter test KeyError id; corrected provider metadata look
 - Privacy boundary: commercial/IP audits (Sprints 29–30) remain strictly private in Google Drive; zero commercial or client content is published to this repository.
 - Safety invariants: worker PID 5940 untouched, `main` untouched, Cloud Run/Hostinger untouched, new spend = 0.
 - Status: **TECHNICAL PILOT CLOSED & PR READY FOR HUMAN REVIEW (STOPPED — awaiting human gate for merge/deploy)**.
+
+## RELEVO — 2026-12-28 (estado vigente)
+Carlos retoma la coordinación a través de ChatGPT. [RELEVO_20261228.md](RELEVO_20261228.md) consolida evidencias posteriores a Sprint 25, correcciones y bloqueos. PR #234 sigue pausado (sin merge ni despliegue); la versión candidata corregida es coipo-auto `jarvis2-audit-fix-20261226` commit `40f6744`, 53/53 pruebas, GCS simulado y Lenovo offline. No se afirma autonomía permanente. Siguiente acción: validación real en worktree limpio, seguida de decisión humana sobre producción. Registro comercial estrictamente privado.
