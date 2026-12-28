@@ -1,0 +1,37 @@
+{
+  "schema": "coipo.handoff.receipt.v1",
+  "project": "JARVIS-LITE-S45",
+  "checkpoint_id": "S45-2S366VUIBJ",
+  "receiver": "ChatGPT",
+  "preceding_provider_declared": "Antigravity",
+  "revision": 2,
+  "status": "PASS",
+  "checks": {
+    "exact_checkpoint_id": true,
+    "revision": true,
+    "declared_provider": true,
+    "status": true,
+    "all_required_fields": true,
+    "units": true,
+    "total_cost": true,
+    "git_commit_result_file": true,
+    "no_user_transcription": true
+  },
+  "recomputed": {
+    "units": 59,
+    "total_cost": 2501,
+    "currency": "synthetic units, not expenditure"
+  },
+  "evidence": {
+    "checkpoint_blob_sha": "813d44308f565789dd1af61c843f3b2377a5b1eb",
+    "result_blob_sha": "4ac84f5addca982f880093d7771b676fcbc6a7ed",
+    "result_commit": "cbd0cb47870a273d4eb156f1e0702d66dd01a8c8"
+  },
+  "limitations": [
+    "The result was fetched directly from GitHub, not copied by the owner.",
+    "Antigravity provider identity is declared in the result; the Git commit independently proves persisted content, not model identity.",
+    "User launched Antigravity via one prompt. Automatic dispatch, provider quota failover, cross-chat discovery and all other providers not proven.",
+    "No confidential or commercial data used; test is synthetic."
+  ],
+  "next_action": "Register project alias in existing COIPO memory, then test retrieval by alias in a fresh provider session with configured MCP or GitHub access. Do not add new infrastructure or enable broad permissions."
+}
