@@ -1,0 +1,22 @@
+{
+  "schema": "coipo.handoff.discovery.v1",
+  "project": "JARVIS-LITE-S45",
+  "sprint": 47,
+  "user_report": "Interactive Antigravity reported writing MCP configuration and alias rule, then stopped for insufficient AI credits. File location/content and activation not independently verified.",
+  "verified": {
+    "system_info_task": "TASK-20261228175449-f2b808",
+    "system_info_status": "COMPLETED",
+    "gemini_quota": "available",
+    "claude_gpt_short_window": "exhausted",
+    "gemini_discovery_task": "TASK-20261228175507-eadf7c",
+    "transport_status": "COMPLETED",
+    "discovery_status": "BLOCKED",
+    "result_sha256": "87ba88ae3917beda164ad0fa7ed4849cd1c7eb4bf3dfa95e7854bcaa010f4719",
+    "missing": [
+      "COIPO MCP",
+      "GitHub MCP"
+    ]
+  },
+  "diagnosis": "The fresh worker CLI session did not load the newly reported configuration. Exact cause unverified (scope, path, authentication or reload). Official AGY CLI documentation: https://antigravity.google/docs/mcp/?tab=cli — global ~/.gemini/config/mcp_config.json; workspace .agents/mcp_config.json; /mcp panel displays/restarts/authenticates servers. Remote Streamable HTTP serverUrl/url, not legacy HTTP+SSE.",
+  "next_action": "Select included Gemini model instead of exhausted Claude/GPT; use interactive /mcp or scoped configuration in intended COIPO workspace, with existing credentials only; verify actual list shows both configured, then fresh alias-only test. No credits purchase, broad permissions, production change, secrets or private data."
+}
